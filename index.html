@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎣 Viral Hook Generator | Create Attention-Grabbing Content</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 50%, #ce4257 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .generator-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .hook-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .hook-type {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .hook-type:hover {
+            border-color: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,107,107,0.2);
+        }
+
+        .hook-type.active {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ff6b6b;
+        }
+
+        .hook-type h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .input-group input, .input-group select, .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+        }
+
+        .results-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hook-result {
+            background: #f8f9fa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff6b6b;
+            position: relative;
+        }
+
+        .hook-result .hook-text {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .hook-result .hook-type-label {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #218838;
+        }
+
+        .tips-section {
+            background: #e8f4fd;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .tip-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #ff6b6b;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .generator-section, .results-section {
+                padding: 20px;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎣 Viral Hook Generator</h1>
+            <p>Create attention-grabbing hooks that stop the scroll and drive engagement</p>
+        </div>
+
+        <div class="main-content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="hooksGenerated">0</div>
+                    <div class="stat-label">Hooks Generated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="hookTypeCount">8</div>
+                    <div class="stat-label">Hook Types Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="copiedCount">0</div>
+                    <div class="stat-label">Hooks Copied</div>
+                </div>
+            </div>
+
+            <div class="generator-section">
+                <h2 class="section-title">🎯 Choose Your Hook Style</h2>
+                
+                <div class="hook-types">
+                    <div class="hook-type active" data-type="curiosity">
+                        <h3>🤔 Curiosity</h3>
+                        <p>Make them wonder what happens next</p>
+                    </div>
+                    <div class="hook-type" data-type="urgency">
+                        <h3>⚡ Urgency</h3>
+                        <p>Create a sense of immediate action</p>
+                    </div>
+                    <div class="hook-type" data-type="social-proof">
+                        <h3>👥 Social Proof</h3>
+                        <p>Leverage what others are doing</p>
+                    </div>
+                    <div class="hook-type" data-type="controversy">
+                        <h3>🔥 Controversy</h3>
+                        <p>Challenge common beliefs</p>
+                    </div>
+                    <div class="hook-type" data-type="story">
+                        <h3>📚 Story</h3>
+                        <p>Personal anecdotes and narratives</p>
+                    </div>
+                    <div class="hook-type" data-type="question">
+                        <h3>❓ Question</h3>
+                        <p>Engage with thought-provoking questions</p>
+                    </div>
+                    <div class="hook-type" data-type="statistic">
+                        <h3>📊 Statistic</h3>
+                        <p>Start with surprising numbers</p>
+                    </div>
+                    <div class="hook-type" data-type="benefit">
+                        <h3>✨ Benefit</h3>
+                        <p>Focus on what they'll gain</p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="topic">📝 Your Content Topic</label>
+                    <input type="text" id="topic" placeholder="e.g., crypto trading, content creation, productivity tips">
+                </div>
+
+                <div class="input-group">
+                    <label for="platform">📱 Platform</label>
+                    <select id="platform">
+                        <option value="twitter">Twitter/X</option>
+                        <option value="linkedin">LinkedIn</option>
+                        <option value="instagram">Instagram</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="youtube">YouTube</option>
+                        <option value="email">Email Subject</option>
+                        <option value="blog">Blog Post</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="audience">🎯 Target Audience</label>
+                    <input type="text" id="audience" placeholder="e.g., entrepreneurs, students, content creators">
+                </div>
+
+                <button class="generate-btn" onclick="generateHooks()">
+                    <span id="btnText">🎣 Generate Viral Hooks</span>
+                </button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2 class="section-title">✨ Your Generated Hooks</h2>
+                <div id="hookResults"></div>
+            </div>
+
+            <div class="tips-section">
+                <h2 class="section-title">💡 Hook Writing Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>🎯 Be Specific</h4>
+                        <p>Vague hooks don't work. Use numbers, names, and concrete details to make your hook credible and intriguing.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>⚡ Create Urgency</h4>
+                        <p>Give people a reason to stop scrolling NOW. Use time-sensitive language and immediate benefits.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🤔 Spark Curiosity</h4>
+                        <p>Leave them wanting more. Don't reveal everything in the hook - make them click to find out.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>💬 Use Their Language</h4>
+                        <p>Write how your audience talks. Use their vocabulary, slang, and communication style.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🔥 Test Different Angles</h4>
+                        <p>The same content can have multiple hooks. Try controversy, benefits, stories, and questions.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>📊 Track What Works</h4>
+                        <p>Keep notes on which hooks get the best engagement for your audience and content type.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
